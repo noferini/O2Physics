@@ -1,0 +1,21 @@
+# Examples for running workflows
+
+# creating TOF table per collision
+o2-analysis-event-selection-service  | \
+o2-analysis-tof-mult-per-collision -b --aod-file 001/AO2D.root
+
+# running full TOF mult analysis
+o2-analysis-event-selection-service  | \
+o2-analysis-tof-mult-per-collision   | \
+o2-analysis-tof-mult-analysis -b --aod-file 001/AO2D.root 
+
+# running full TOF mult analysis and write tables (1)
+o2-analysis-event-selection-service  | \
+o2-analysis-tof-mult-per-collision   | \
+o2-analysis-tof-mult-analysis -b --aod-file 001/AO2D.root  \
+--aod-writer-keep "AOD/COLLISION/1,AOD/EVSEL/0,AOD/TOFMULTPERCOL/0,AOD/FT0/0,AOD/TOFMULTACC/0"
+
+# running on tables (2 depending on 1)
+o2-analysis-tof-mult-analysis -b --aod-file AnalysisResults_trees.root  -b 
+
+

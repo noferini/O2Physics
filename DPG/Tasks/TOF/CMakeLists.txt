@@ -9,6 +9,8 @@
 # granted to it by virtue of its status as an Intergovernmental Organization
 # or submit itself to any jurisdiction.
 
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/DataModel)
+
 o2physics_add_dpl_workflow(tof-skimscreation
   SOURCES tofSkimsTableCreator.cxx
   PUBLIC_LINK_LIBRARIES O2Physics::AnalysisCore
@@ -18,3 +20,13 @@ o2physics_add_dpl_workflow(tof-calib
   SOURCES tofOfflineCalib.cxx
   PUBLIC_LINK_LIBRARIES O2Physics::AnalysisCore O2::TOFBase
   COMPONENT_NAME Analysis)
+
+o2physics_add_dpl_workflow(tof-mult-per-collision
+    SOURCES service/tofMultPerCollision.cxx
+    PUBLIC_LINK_LIBRARIES O2::Framework O2Physics::AnalysisCore O2::TOFWorkflowUtils
+    COMPONENT_NAME Analysis)
+
+o2physics_add_dpl_workflow(tof-mult-analysis
+    SOURCES service/tofMultAnalysis.cxx
+    PUBLIC_LINK_LIBRARIES O2::Framework O2Physics::AnalysisCore
+    COMPONENT_NAME Analysis)
